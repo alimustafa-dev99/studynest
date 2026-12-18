@@ -64,3 +64,13 @@ The `.env` file will contain local configuration, such as database credentials, 
 
 Passwords will be stored as hashes rather than plain text. Authentication, protected pages, and role-based permissions will be added as the relevant features are developed. User input will also be validated on the server before data is saved.
 
+
+## 7. Design Decisions
+
+- **Separate models:** Users, courses, lessons, and enrollments have separate models so each type of data has a clear responsibility.
+- **Instructor relationship:** Each course references a user through `instructor_id`, allowing one instructor to teach multiple courses.
+- **Enrollment table:** Enrollments connect students and courses while storing progress and enrollment dates.
+- **Unique constraints:** Unique email addresses and course slugs prevent duplicate identifiers. A unique student-course combination prevents duplicate enrollments.
+- **Lesson ordering:** Each lesson has an order number so lessons can be displayed in the intended sequence within a course.
+- **Server-rendered homepage:** Laravel and Blade render course information from MySQL without requiring a separate frontend framework or API.
+- **Sample data:** Seeders provide fictional users, courses, lessons, and enrollments to make the application easier to test.
