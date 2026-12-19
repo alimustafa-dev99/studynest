@@ -19,7 +19,15 @@
 
             <nav>
                 <a href="{{ route('home') }}" class="active">Home</a>
-                <a href="#courses">Courses</a>
+                @auth
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                        <button type="submit" class="header-button">Logout</button>
+                </form>
+                @else
+                <a href="{{ route('login') }}">Login</a>
+                <a href="{{ route('register') }}" class="header-button">Register</a>
+                @endauth
                 <a href="#about">About us</a>
             </nav>
 

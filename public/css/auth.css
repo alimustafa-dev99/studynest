@@ -1,0 +1,156 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f8;
+    color: #253047;
+    min-height: 100vh;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: #ffffff;
+    padding: 34px;
+    border: 1px solid #e2e7ef;
+    border-radius: 10px;
+}
+
+.brand {
+    display: inline-block;
+    color: #315caa;
+    font-size: 23px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-bottom: 28px;
+}
+
+h1 {
+    font-size: 25px;
+    margin-bottom: 9px;
+    color: #202b3c;
+}
+
+.subtitle {
+    color: #707b8d;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 26px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cfd6e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #253047;
+    outline: none;
+}
+
+input:focus {
+    border-color: #315caa;
+    box-shadow: 0 0 0 2px rgba(49, 92, 170, 0.12);
+}
+
+.password-field {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cfd6e1;
+    border-radius: 6px;
+}
+
+.password-field:focus-within {
+    border-color: #315caa;
+    box-shadow: 0 0 0 2px rgba(49, 92, 170, 0.12);
+}
+
+.password-field input {
+    border: none;
+    box-shadow: none;
+}
+
+.toggle-password {
+    border: none;
+    background: transparent;
+    color: #315caa;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background: #315caa;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.submit-btn:hover {
+    background: #264b91;
+}
+
+.login-link,
+.back-link {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 22px;
+    color: #707b8d;
+}
+
+.login-link a,
+.back-link a {
+    color: #315caa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-link {
+    margin-top: 16px;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
