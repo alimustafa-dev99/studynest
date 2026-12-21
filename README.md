@@ -1,105 +1,169 @@
 # StudyNest
 
-StudyNest is a simple online learning platform built with Laravel and MySQL. The idea behind this project is to give students a place to explore courses and learn about different subjects.
+StudyNest is a web-based learning platform built with Laravel and MySQL. It is designed to help students explore courses and provide instructors with a place to organize learning materials.
 
-I'm building this project as part of my full-stack development work. For now, it focuses on the course catalog, database structure, and sample learning data.
+I'm building this project as part of my full-stack development journey. So far, I've worked on the database structure, sample learning data, user authentication, and role-based access control.
 
-## What it includes
+## Features
 
 - A homepage that displays courses from the database.
-- Course details such as category, level, price, and instructor.
+- Course information, including category, level, price, and instructor.
+- User registration and login with validation.
+- Secure password hashing using Laravel's built-in support.
+- Session handling for login and logout.
+- Protected pages for authenticated users.
+- Role-based access for students, instructors, and admins.
+- Login rate limiting to reduce repeated failed login attempts.
 - Separate database tables for users, courses, lessons, and enrollments.
-- User roles for students, instructors, and admins.
-- Sample data to test the application.
-- A responsive layout that works on desktop and mobile screens.
+- Seeded sample data for development and testing.
+- A responsive interface for desktop and mobile screens.
 
-## Technologies used
+## Technologies Used
 
-- PHP
-- Laravel
-- MySQL
-- Blade
-- HTML and CSS
-- Git and GitHub
+- **PHP** — Backend programming language.
+- **Laravel** — Application framework.
+- **MySQL** — Database.
+- **Eloquent ORM** — Database queries and model relationships.
+- **Blade** — Server-side page rendering.
+- **HTML, CSS, and JavaScript** — User interface and interactivity.
+- **Git and GitHub** — Version control.
+- **Laravel Pint** — PHP code formatting.
 
-## Project structure
+## Project Structure
 
 - `app/Models/` — Models and database relationships.
-- `app/Http/Controllers/` — Handles requests and prepares data for the pages.
-- `database/migrations/` — Defines the database tables.
-- `database/seeders/` — Adds sample data.
-- `resources/views/` — Contains the Blade templates.
-- `public/css/` — Contains the stylesheet for the homepage.
-- `docs/ARCHITECTURE.md` — Explains the project structure and design.
+- `app/Http/Controllers/` — Handles application requests.
+- `app/Http/Middleware/` — Includes role-based access checks.
+- `database/migrations/` — Defines the database structure.
+- `database/seeders/` — Adds sample users, courses, lessons, and enrollments.
+- `resources/views/` — Contains Blade templates.
+- `public/css/` — Contains the application's stylesheets.
+- `routes/web.php` — Defines website routes.
+- `bootstrap/app.php` — Contains application configuration and middleware registration.
+- `docs/ARCHITECTURE.md` — Explains the application structure and design decisions.
+- `docs/AUTH.md` — Documents authentication, authorization, and security features.
 
-## Getting started
+## Getting Started
 
-Make sure PHP, Composer, and MySQL are installed on your computer.
+### Requirements
 
-1. Clone the repository:
+Make sure you have the following installed:
 
-   ```bash
-   git clone YOUR_GITHUB_REPOSITORY_URL
-   ```
+- PHP
+- Composer
+- MySQL
+- Git
 
-2. Open the project folder:
+### 1. Clone the repository
 
-   ```bash
-   cd StudyNest
-   ```
+```bash
+git clone https://github.com/alimustafa-dev99/studynest.git
+cd StudyNest
+```
 
-3. Install the dependencies:
+### 2. Install dependencies
 
-   ```bash
-   composer install
-   ```
+```bash
+composer install
+```
 
-4. Create your local environment file:
+### 3. Configure the environment
 
-   ```bash
-   copy .env.example .env
-   ```
+Create a local environment file:
 
-5. Generate the application key:
+```bash
+copy .env.example .env
+```
 
-   ```bash
-   php artisan key:generate
-   ```
+Generate the application key:
 
-6. Open `.env` and configure your database name, username, and password.
+```bash
+php artisan key:generate
+```
 
-7. Run the migrations and add the sample data:
+### 4. Configure the database
 
-   ```bash
-   php artisan migrate --seed
-   ```
+Open the `.env` file and configure your MySQL database settings.
 
-   If `StudyNestSeeder` is not called from `DatabaseSeeder`, run this instead:
+For example:
 
-   ```bash
-   php artisan db:seed --class=StudyNestSeeder
-   ```
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=studynest
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-8. Start the development server:
+Use the database username and password configured on your own computer.
 
-   ```bash
-   php artisan serve
-   ```
+Create the `studynest` database in MySQL before running the migrations.
 
-9. Open the local URL shown in the terminal, usually `http://127.0.0.1:8000`.
+### 5. Run migrations and seed the database
 
-## Sample data
+```bash
+php artisan migrate
+php artisan db:seed --class=StudyNestSeeder
+```
 
-The project includes fictional users, courses, lessons, and enrollments for testing. The seeder can be used to populate a fresh database.
+The seeder adds sample users, courses, lessons, and enrollments. If the seeder is already registered in `DatabaseSeeder`, you can use `php artisan migrate --seed` instead on a fresh database.
 
-## Current status
+### 6. Start the application
 
-The database migrations and initial course catalog are in place. The homepage retrieves course information through Laravel rather than relying on a hardcoded list.
+```bash
+php artisan serve
+```
 
-This is an early version of StudyNest, and additional learning features can be added as the project develops.
+Open the local URL shown in the terminal, usually:
+
+`http://127.0.0.1:8000`
+
+## Test Accounts
+
+The seeder assigns the following default password to newly created sample accounts:
+
+`StudyNestDemo2026!`
+
+Sample accounts include:
+
+| Role | Email |
+|---|---|
+| Instructor | sarah.instructor@example.com |
+| Instructor | usman.instructor@example.com |
+| Student | ahmed.student@example.com |
+| Student | ayesha.student@example.com |
+| Student | bilal.student@example.com |
+| Student | fatima.student@example.com |
+| Student | hamza.student@example.com |
+| Student | zainab.student@example.com |
+| Admin | admin@studynest.test |
+
+**Important:** The password is assigned when a seeded account is first created. Running the seeder again does not reset existing users' passwords. Confirm that the admin account exists and that each account's credentials work in your local database.
+
+These accounts are for development and testing only. Do not use the sample credentials in production.
+
+## Authentication and Security
+
+StudyNest uses Laravel authentication to manage user registration, login, logout, and sessions.
+
+Passwords are hashed rather than stored as plain text. Protected routes require authentication, and custom role middleware checks whether a user is allowed to access a role-specific page.
+
+Login rate limiting helps restrict repeated failed attempts. Further details about the implementation and testing are available in `docs/AUTH.md`.
+
+## Documentation
+
+- `docs/ARCHITECTURE.md` — Database design, request flow, project structure, and design decisions.
+- `docs/AUTH.md` — Authentication, session management, role authorization, and login rate limiting.
+
+## Current Status
+
+The project currently includes the main database structure, seeded learning data, a course catalog, authentication, and role-based access control.
+
+I'm continuing to develop the application step by step, with further work planned for course management, API endpoints, enrollment functionality, and student learning progress.
 
 ## Author
 
-Ali Mustafa
+**Ali Mustafa**
 
-GitHub: https://github.com/alimustafa-dev99
+GitHub: [alimustafa-dev99](https://github.com/alimustafa-dev99)
