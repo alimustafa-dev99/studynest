@@ -21,3 +21,12 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 //dashboard route 
 Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard');
+
+// Student page
+Route::get('/my-learning',[HomeController::class,'studentPage'])->middleware(['auth', 'role:student'])->name('student.learning');
+
+// Instructor page
+Route::get('/instructor/courses', [HomeController::class,'instructorPage'])->middleware(['auth', 'role:instructor'])->name('instructor.courses');
+
+// Admin page
+Route::get('/admin', [HomeController::class,'adminPage'])->middleware(['auth', 'role:admin'])->name('admin.dashboard');

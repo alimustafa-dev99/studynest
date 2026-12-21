@@ -53,6 +53,11 @@ public function run(): void
             'email' => 'zainab.student@example.com',
             'role' => 'student',
         ],
+        [
+        'name' => 'StudyNest Admin',
+        'email' => 'admin@studynest.test',
+        'role' => 'admin',
+        ],
     ];
 
     foreach ($users as $userData) {

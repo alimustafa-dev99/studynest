@@ -12,4 +12,17 @@ class HomeController extends Controller
 
         return view('home', compact('courses'));
     }
+
+    public function studentPage(){
+        return view('roles.student');
+    }
+
+    public function instructorPage() {
+        return view('roles.instructor');
+    }
+
+    public function adminPage(){
+        return view('roles.admin');
+
+    }
 }

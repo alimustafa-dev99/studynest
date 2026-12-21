@@ -19,7 +19,13 @@
 
             <nav>
                 <a href="{{ route('home') }}" class="active">Home</a>
+                <a href="#about">About us</a>
+
                 @auth
+                <a>
+                    {{ Auth::user()->name }}
+                    ({{ ucfirst(Auth::user()->role) }})
+                </a>
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
                         <button type="submit" class="header-button">Logout</button>
@@ -28,7 +34,6 @@
                 <a href="{{ route('login') }}">Login</a>
                 <a href="{{ route('register') }}" class="header-button">Register</a>
                 @endauth
-                <a href="#about">About us</a>
             </nav>
 
             <a href="#courses" class="header-button">View courses</a>

@@ -27,9 +27,19 @@
                 <p>{{ ucfirst(Auth::user()->role) }}</p>
             </div>
 
-            <a href="{{ route('home') }}" class="submit-btn">
-                Browse courses
+                @if (Auth::user()->role === 'student')
+            <a href="{{ route('student.learning') }}" class="submit-btn">
+                My Learning
             </a>
+        @elseif (Auth::user()->role === 'instructor')
+            <a href="{{ route('instructor.courses') }}" class="submit-btn">
+                My Courses
+            </a>
+        @elseif (Auth::user()->role === 'admin')
+            <a href="{{ route('admin.dashboard') }}" class="submit-btn">
+                Admin Panel
+            </a>
+        @endif
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf

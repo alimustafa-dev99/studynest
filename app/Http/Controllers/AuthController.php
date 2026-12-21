@@ -43,22 +43,52 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
-    {
+    
+
+public function login(Request $request)
+{
     $credentials = $request->validate([
         'email' => ['required', 'email'],
         'password' => ['required', 'string'],
     ]);
 
+    // Create a unique key using email and IP address.
+    $key = \Illuminate\Support\Str::lower($credentials['email'])
+        . '|' . $request->ip();
+
+    // Block login attempts after five failures.
+    if (\Illuminate\Support\Facades\RateLimiter::tooManyAttempts($key, 5)) {
+        $seconds = \Illuminate\Support\Facades\RateLimiter::availableIn($key);
+
+        return back()
+            ->withErrors([
+                'email' => "Too many failed login attempts. Try again in {$seconds} seconds.",
+            ])
+            ->onlyInput('email');
+    }
+
+    // Check the submitted credentials.
     if (Auth::attempt($credentials)) {
+        // Reset failed attempts after successful login.
+        \Illuminate\Support\Facades\RateLimiter::clear($key);
+
+        // Regenerate the session ID.
         $request->session()->regenerate();
 
         return redirect()->route('dashboard');
     }
 
+    // Record the failed attempt for a 15-minute decay window.
+    \Illuminate\Support\Facades\RateLimiter::hit($key, 900);
+
+    // Show the same message for an incorrect email or password.
     return back()
-        ->withErrors(['email' => 'Invalid email or password',])->onlyInput('email');
-    }
+        ->withErrors([
+            'email' => 'Invalid email or password',
+        ])
+        ->onlyInput('email');
+}
+
 
 
     public function logout(Request $request)
