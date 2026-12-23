@@ -23,24 +23,34 @@ class CourseController extends Controller
     }
 
     // Get one published course by its slug.
-    public function show(string $slug): JsonResponse
-    {
-        $course = Course::where('slug', $slug)
-            ->where('is_published', true)
-            ->with(['instructor:id,name', 
-            'lessons'=>function($query){
-                $query->where('is_published',true);
-            }])
-            ->firstOrFail();
+    
+public function show(string $slug): JsonResponse
+{
+    $course = Course::where('slug', $slug)
+        ->where('is_published', true)
+        ->with([
+            'instructor:id,name',
+            'lessons' => function ($query) {
+                $query->where('is_published', true)
+                    ->select(['id', 'course_id', 'title', 'order']);
+            },
+        ])
+        ->firstOrFail();
 
-        return response()->json([
-            'data' => $course,
-        ], 200);
-    }
+    return response()->json([
+        'data' => $course,
+    ], 200);
+}
+
 
     // Create a course for the authenticated instructor.
     public function store(Request $request): JsonResponse
     {
+        abort_unless(
+        in_array($request->user()->role, ['instructor', 'admin'], true),
+        403,
+        'Only instructors and admins can create courses.'
+    );
         $validated = $request->validate([
             'title' => ['required', 'string', 'min:5', 'max:100'],
             'description' => ['required', 'string'],

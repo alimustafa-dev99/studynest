@@ -14,7 +14,7 @@ class LessonController extends Controller
 {
     public function index(Course $course): JsonResponse
     {
-        // abort_unless($course->is_published, 404);
+        abort_unless($course->is_published, 404);
 
         return response()->json([
             'data' => $course->lessons()
