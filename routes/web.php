@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InstructorCourseController;
+use App\Http\Controllers\InstructorLessonController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -67,6 +68,33 @@ Route::middleware(['auth', 'role:instructor'])
 
         Route::delete('/courses/{course}', [InstructorCourseController::class, 'destroy'])
             ->name('courses.destroy');
+
+                
+        Route::get(
+            '/courses/{course}/lessons',
+            [InstructorLessonController::class, 'index']
+        )->name('courses.lessons.index');
+
+        Route::post(
+            '/courses/{course}/lessons',
+            [InstructorLessonController::class, 'store']
+        )->name('courses.lessons.store');
+
+        Route::put(
+            '/courses/{course}/lessons/{lesson}',
+            [InstructorLessonController::class, 'update']
+        )->name('courses.lessons.update');
+
+        Route::patch(
+            '/courses/{course}/lessons/{lesson}/move',
+            [InstructorLessonController::class, 'move']
+        )->name('courses.lessons.move');
+
+        Route::delete(
+            '/courses/{course}/lessons/{lesson}',
+            [InstructorLessonController::class, 'destroy']
+        )->name('courses.lessons.destroy');
+    
     });
 
 // Admin pages
@@ -77,3 +105,6 @@ Route::middleware(['auth', 'role:admin'])
         Route::get('/', [HomeController::class, 'adminPage'])
             ->name('dashboard');
     });
+
+
+    

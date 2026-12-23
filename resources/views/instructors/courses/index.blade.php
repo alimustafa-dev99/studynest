@@ -73,6 +73,11 @@
                 <div class="card-actions">
                     <a class="btn btn-secondary"
                        href="{{ route('instructor.courses.edit', $course) }}">Edit</a>
+                    <a class="secondary-btn"
+                        href="{{ route('instructor.courses.lessons.index', $course) }}"
+                    >
+                        Manage Lessons
+                    </a>   
 
                     <form method="POST"
                           action="{{ route('instructor.courses.publication', $course) }}">

@@ -532,3 +532,212 @@ td small {
         font-size: 30px;
     }
 }
+
+
+
+/* Lesson manager */
+
+.page-heading {
+    margin: 28px 0;
+}
+
+.page-heading h1 {
+    margin-bottom: 8px;
+}
+
+.muted {
+    color: #a0a9b8;
+    line-height: 1.6;
+}
+
+.section-heading,
+.lesson-topline,
+.lesson-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.lesson-form {
+    display: grid;
+    gap: 16px;
+}
+
+.form-field {
+    display: grid;
+    gap: 7px;
+}
+
+.form-field label {
+    font-weight: 600;
+}
+
+.form-field input:not([type="checkbox"]),
+.form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #3b4555;
+    border-radius: 8px;
+    background: #171a21;
+    color: #e8ecf2;
+    font: inherit;
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: 2px solid #43c6d9;
+    outline-offset: 2px;
+}
+
+.field-error {
+    margin: 0;
+    color: #ff9b9b;
+    font-size: 0.9rem;
+}
+
+.notice {
+    margin: 16px 0;
+    padding: 14px 16px;
+    border-radius: 8px;
+}
+
+.notice-success {
+    border: 1px solid #327a60;
+    background: #19372e;
+    color: #b9f4d7;
+}
+
+.notice-error {
+    border: 1px solid #9c4545;
+    background: #3a2025;
+    color: #ffd0d0;
+}
+
+.notice ul {
+    margin-bottom: 0;
+}
+
+.lesson-item {
+    padding: 20px 0;
+    border-top: 1px solid #3b4555;
+}
+
+.lesson-topline {
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.lesson-topline h3 {
+    margin: 4px 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-published {
+    background: #19372e;
+    color: #b9f4d7;
+}
+
+.status-draft {
+    background: #3a3030;
+    color: #f5d0a5;
+}
+
+.lesson-editor {
+    margin: 16px 0;
+}
+
+.lesson-editor summary {
+    cursor: pointer;
+    color: #43c6d9;
+    font-weight: 600;
+    padding: 8px 0;
+}
+
+.lesson-editor[open] .lesson-form {
+    margin-top: 14px;
+}
+
+.checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-field input {
+    width: 18px;
+    height: 18px;
+    accent-color: #43c6d9;
+}
+
+.lesson-actions {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.lesson-actions form {
+    margin: 0;
+}
+
+.secondary-btn,
+.danger-btn {
+    padding: 9px 12px;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.secondary-btn {
+    border: 1px solid #465568;
+    background: #222731;
+    color: #e8ecf2;
+}
+
+.danger-btn {
+    border: 1px solid #a94747;
+    background: #49272b;
+    color: #ffd6d6;
+}
+
+.secondary-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.empty-state {
+    padding: 28px 0;
+}
+
+@media (max-width: 600px) {
+    .lesson-topline {
+        flex-direction: column;
+    }
+
+    .lesson-actions {
+        align-items: stretch;
+    }
+
+    .lesson-actions form,
+    .lesson-actions button {
+        max-width: 100%;
+    }
+}
