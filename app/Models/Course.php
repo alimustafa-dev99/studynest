@@ -14,7 +14,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
         'category',
         'level',
         'price',
-        'instructor_id'
+        'instructor_id',
+        'is_published'
     ])]
 
 class Course extends Model

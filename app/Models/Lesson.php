@@ -12,6 +12,7 @@ class Lesson extends Model
         'content',
         'video_url',
         'order',
+        'is_published'
     ];
 
     public function course()
