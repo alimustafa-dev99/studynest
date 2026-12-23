@@ -102,8 +102,17 @@ public function login(Request $request)
     return redirect()->route('home');
     }
 
+    
     public function dashboard()
     {
-    return view('auth.dashboard');
+        $user = auth()->user();
+
+        return match ($user->role) {
+            'student' => redirect()->route('student.dashboard'),
+            'instructor' => redirect()->route('instructor.dashboard'),
+            'admin' => redirect()->route('admin.dashboard'),
+            default => abort(403),
+        };
     }
+
 }

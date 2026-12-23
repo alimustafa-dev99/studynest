@@ -3,30 +3,77 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InstructorCourseController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Authentication
+Route::get('/register', [AuthController::class, 'showRegister'])
+    ->name('register');
+Route::post('/register', [AuthController::class, 'register'])
+    ->name('register.store');
 
-// registeration Routes
-Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+Route::get('/login', [AuthController::class, 'showLogin'])
+    ->name('login');
+Route::post('/login', [AuthController::class, 'login'])
+    ->name('login.store');
 
-// Login routes
-Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
-//logout
-Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+// Authenticated dashboard redirect
+Route::get('/dashboard', [AuthController::class, 'dashboard'])
+    ->middleware('auth')
+    ->name('dashboard');
 
+// Student pages
+Route::middleware(['auth', 'role:student'])
+    ->prefix('student')
+    ->name('student.')
+    ->group(function () {
+        Route::get('/dashboard', [HomeController::class, 'studentPage'])
+            ->name('dashboard');
 
-//dashboard route 
-Route::get('/dashboard', [AuthController::class, 'dashboard'])->middleware('auth')->name('dashboard');
+        Route::get('/my-learning', [HomeController::class, 'studentPage'])
+            ->name('learning');
+    });
 
-// Student page
-Route::get('/my-learning',[HomeController::class,'studentPage'])->middleware(['auth', 'role:student'])->name('student.learning');
+// Instructor pages
+Route::middleware(['auth', 'role:instructor'])
+    ->prefix('instructor')
+    ->name('instructor.')
+    ->group(function () {
+        Route::get('/dashboard', [HomeController::class, 'instructorPage'])
+            ->name('dashboard');
 
-// Instructor page
-Route::get('/instructor/courses', [HomeController::class,'instructorPage'])->middleware(['auth', 'role:instructor'])->name('instructor.courses');
+        Route::get('/courses', [InstructorCourseController::class, 'index'])
+            ->name('courses.index');
 
-// Admin page
-Route::get('/admin', [HomeController::class,'adminPage'])->middleware(['auth', 'role:admin'])->name('admin.dashboard');
+        Route::get('/courses/create', [InstructorCourseController::class, 'create'])
+            ->name('courses.create');
+
+        Route::post('/courses', [InstructorCourseController::class, 'store'])
+            ->name('courses.store');
+
+        Route::get('/courses/{course}/edit', [InstructorCourseController::class, 'edit'])
+            ->name('courses.edit');
+
+        Route::put('/courses/{course}', [InstructorCourseController::class, 'update'])
+            ->name('courses.update');
+
+        Route::patch('/courses/{course}/publication', [InstructorCourseController::class, 'togglePublication'])
+            ->name('courses.publication');
+
+        Route::delete('/courses/{course}', [InstructorCourseController::class, 'destroy'])
+            ->name('courses.destroy');
+    });
+
+// Admin pages
+Route::middleware(['auth', 'role:admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/', [HomeController::class, 'adminPage'])
+            ->name('dashboard');
+    });
