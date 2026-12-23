@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\User;
 
+
 class HomeController extends Controller
 {
     public function index()
@@ -17,6 +18,33 @@ class HomeController extends Controller
 
         return view('home', compact('courses'));
     }
+
+    public function showCourse(string $slug)
+{
+    $course = Course::with('instructor')
+        ->where('slug', $slug)
+        ->where('is_published', true)
+        ->firstOrFail();
+
+    // Only published lessons can appear on the public page.
+    $lessons = $course->lessons()
+        ->where('is_published', true)
+        ->orderBy('order')
+        ->get();
+
+    // Check whether the logged-in student is enrolled.
+    $isEnrolled = auth()->check()
+        && auth()->user()->role === 'student'
+        && Enrollment::where('student_id', auth()->id())
+            ->where('course_id', $course->id)
+            ->exists();
+
+    return view('courses.show', compact(
+        'course',
+        'lessons',
+        'isEnrolled'
+    ));
+}
 
     public function studentPage()
     {

@@ -7,6 +7,7 @@ use App\Http\Controllers\InstructorCourseController;
 use App\Http\Controllers\InstructorLessonController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/courses/{slug}', [HomeController::class, 'showCourse'])->name('courses.show');
 
 // Authentication
 Route::get('/register', [AuthController::class, 'showRegister'])
