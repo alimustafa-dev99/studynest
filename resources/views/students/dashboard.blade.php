@@ -27,6 +27,24 @@
         <a class="btn btn-primary" href="{{ route('home') }}">Explore courses</a>
     </section>
 
+    <section class="course-grid" style="margin: 24px 0;">
+        <article class="course-card">
+            <p class="muted">Courses enrolled</p>
+            <h2>{{ $stats['enrolled'] }}</h2>
+        </article>
+
+        <article class="course-card">
+            <p class="muted">Lessons completed</p>
+            <h2>{{ $stats['completed'] }}</h2>
+        </article>
+
+        <article class="course-card">
+            <p class="muted">Average progress</p>
+            <h2>{{ $stats['average_progress'] }}%</h2>
+        </article>
+    </section>
+
+
     <section class="section-heading">
         <div>
             <p class="eyebrow">YOUR CLASSROOM</p>
@@ -53,8 +71,38 @@
                             {{ $enrollment->course->instructor?->name ?? 'StudyNest instructor' }}
                         </span>
                     </div>
-                    <a class="btn btn-secondary btn-full"
-                       href="{{ route('home') }}">Browse courses</a>
+                        <div style="margin: 18px 0;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                                <strong>Course progress</strong>
+                                <strong>{{ $enrollment->calculated_progress }}%</strong>
+                            </div>
+
+                            <div style="height:8px; background:#e5e7eb; border-radius:10px; overflow:hidden;">
+                                <div style="height:100%; width:{{ $enrollment->calculated_progress }}%; background:#43c6d9; border-radius:10px;"></div>
+                            </div>
+
+                            <p class="muted">
+                                {{ $enrollment->completed_lessons }} of
+                                {{ $enrollment->total_lessons }} lessons completed
+                            </p>
+                        </div>
+
+                        @if($enrollment->next_lesson)
+                            <a class="btn btn-secondary btn-full"
+                            href="{{ route('lessons.show', $enrollment->next_lesson) }}">
+                                @if($enrollment->calculated_progress >= 100)
+                                    Review Course
+                                @else
+                                    Continue Learning →
+                                @endif
+                            </a>
+                        @else
+                            <a class="btn btn-secondary btn-full"
+                            href="{{ route('courses.show', $enrollment->course->slug) }}">
+                                View Course
+                            </a>
+                        @endif
+
                 </article>
             @endif
         @empty

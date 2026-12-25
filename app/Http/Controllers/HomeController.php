@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\User;
-
+use App\Models\LessonCompletion;
 
 class HomeController extends Controller
 {
@@ -47,14 +47,78 @@ class HomeController extends Controller
 }
 
     public function studentPage()
-    {
-        $enrollments = Enrollment::where('student_id', auth()->id())
-            ->with('course.instructor')
-            ->latest()
+{
+    $studentId = auth()->id();
+
+    $enrollments = Enrollment::where('student_id', $studentId)
+        ->with('course.instructor')
+        ->latest()
+        ->get();
+
+    $totalCompletedLessons = 0;
+    $totalProgress = 0;
+    $coursesWithLessons = 0;
+
+    foreach ($enrollments as $enrollment) {
+        $course = $enrollment->course;
+
+        if (!$course) {
+            $enrollment->calculated_progress = 0;
+            $enrollment->next_lesson = null;
+            continue;
+        }
+
+        $publishedLessons = $course->lessons()
+            ->where('is_published', true)
+            ->orderBy('order')
             ->get();
 
-        return view('students.dashboard', compact('enrollments'));
+        $totalLessons = $publishedLessons->count();
+
+        $completedLessonIds = LessonCompletion::where(
+            'student_id',
+            $studentId
+        )
+            ->whereIn('lesson_id', $publishedLessons->pluck('id'))
+            ->pluck('lesson_id');
+
+        $completedCount = $completedLessonIds->count();
+
+        $progress = $totalLessons > 0
+            ? round(($completedCount / $totalLessons) * 100)
+            : 0;
+
+        $enrollment->calculated_progress = $progress;
+        $enrollment->completed_lessons = $completedCount;
+        $enrollment->total_lessons = $totalLessons;
+
+        // First incomplete lesson; if all are complete, use the last lesson.
+        $enrollment->next_lesson = $publishedLessons
+            ->first(fn ($lesson) => !$completedLessonIds->contains($lesson->id));
+
+        if (!$enrollment->next_lesson) {
+            $enrollment->next_lesson = $publishedLessons->last();
+        }
+
+        $totalCompletedLessons += $completedCount;
+
+        if ($totalLessons > 0) {
+            $totalProgress += $progress;
+            $coursesWithLessons++;
+        }
     }
+
+    $stats = [
+        'enrolled' => $enrollments->count(),
+        'completed' => $totalCompletedLessons,
+        'average_progress' => $coursesWithLessons > 0
+            ? round($totalProgress / $coursesWithLessons)
+            : 0,
+    ];
+
+    return view('students.dashboard', compact('enrollments', 'stats'));
+}
+
 
     public function instructorPage()
     {

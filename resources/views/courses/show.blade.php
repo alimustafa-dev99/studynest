@@ -168,6 +168,42 @@
                 flex-direction: column;
             }
         }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 12px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+    .button:hover {
+        background: #1d4ed8;
+    }
+
+    .button-secondary {
+        background: #171a21;
+    }
+
+    .button-secondary:hover {
+        background: #303744;
+    }
+
+    .alert-success {
+        background: #dcfce7;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 20px;
+    }
     </style>
 </head>
 <body>
@@ -178,6 +214,11 @@
 </nav>
 
 <main>
+    @if(session('success'))
+    <div class="alert-success">
+        {{ session('success') }}
+    </div>
+    @endif
     <section class="course-hero">
         <div class="category">{{ $course->category }}</div>
 
@@ -212,6 +253,7 @@
                 @endif
             </p>
 
+                        
             @forelse($lessons as $index => $lesson)
                 <article class="lesson">
                     <div class="lesson-title">
@@ -219,18 +261,18 @@
                     </div>
 
                     @if($isEnrolled)
-                        <div class="lesson-content">{{ $lesson->content }}</div>
+                        <p class="muted">
+                            Open this lesson to view its content and track your progress.
+                        </p>
 
-                        @if($lesson->video_url)
-                            <a
-                                class="video-link"
-                                href="{{ $lesson->video_url }}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Open lesson video
-                            </a>
-                        @endif
+                        <a class="button"
+                        href="{{ route('lessons.show', $lesson) }}">
+                            Open Lesson →
+                        </a>
+                    @else
+                        <p class="muted">
+                            Enroll in this course to access the lesson.
+                        </p>
                     @endif
                 </article>
             @empty
@@ -238,24 +280,65 @@
             @endforelse
         </section>
 
-        <aside class="panel">
-            <h2>About this course</h2>
+        
+    <aside class="panel">
+        <h2>About this course</h2>
 
-            <p><strong>Category:</strong> {{ $course->category }}</p>
-            <p><strong>Level:</strong> {{ ucfirst($course->level) }}</p>
-            <p><strong>Instructor:</strong> {{ $course->instructor->name ?? 'StudyNest Instructor' }}</p>
+        <p><strong>Category:</strong> {{ $course->category }}</p>
+        <p><strong>Level:</strong> {{ ucfirst($course->level) }}</p>
+        <p>
+            <strong>Instructor:</strong>
+            {{ $course->instructor->name ?? 'StudyNest Instructor' }}
+        </p>
 
-            @if($isEnrolled)
-                <p class="muted">You already have access to this course's published lessons.</p>
-            @elseif(auth()->check() && auth()->user()->role === 'student')
-                <p class="muted">You are not enrolled in this course yet.</p>
-            @elseif(!auth()->check())
-                <p class="muted">Log in as a student to access enrolled lesson content.</p>
-                <a class="button" href="{{ route('login') }}">Log in</a>
-            @else
-                <p class="muted">Log in as a student to access enrolled lesson content.</p>
-            @endif
-        </aside>
+        @if($isEnrolled)
+            <p class="muted">
+                You're enrolled! Continue where you left off.
+            </p>
+
+            <a href="{{ route('student.learning') }}"
+            class="button button-secondary">
+                Continue Learning
+            </a>
+
+        @elseif(auth()->check() && auth()->user()->role === 'student')
+
+            <p class="muted">
+                Enroll now to access this course's lessons.
+            </p>
+
+            <form action="{{ route('student.courses.enroll', $course->id) }}"
+                method="POST">
+                @csrf
+
+                <button type="submit" class="button">
+                    @if((float) $course->price == 0)
+                        Enroll for Free
+                    @else
+                        Enroll Now — PKR {{ number_format((float) $course->price, 2) }}
+                    @endif
+                </button>
+            </form>
+
+        @elseif(!auth()->check())
+
+            <p class="muted">
+                Log in as a student to enroll and start learning.
+            </p>
+
+            <a href="{{ route('login') }}" class="button">
+                Log in to Enroll
+            </a>
+
+        @else
+
+            <p class="muted">
+                Enrollment is available to student accounts.
+            </p>
+
+        @endif
+    </aside>
+
     </div>
 </main>
 

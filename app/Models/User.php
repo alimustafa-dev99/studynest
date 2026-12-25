@@ -40,4 +40,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Enrollment::class, 'student_id');
     }
+    
+    public function lessonCompletions()
+    {
+        return $this->hasMany(LessonCompletion::class, 'student_id');
+    }
 }

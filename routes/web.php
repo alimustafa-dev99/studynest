@@ -3,11 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\InstructorCourseController;
 use App\Http\Controllers\InstructorLessonController;
+use App\Http\Controllers\LessonController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/courses/{slug}', [HomeController::class, 'showCourse'])->name('courses.show');
+Route::get('/lessons/{lesson}', [LessonController::class, 'show'])
+    ->middleware('auth')
+    ->name('lessons.show');
 
 // Authentication
 Route::get('/register', [AuthController::class, 'showRegister'])
@@ -39,6 +44,14 @@ Route::middleware(['auth', 'role:student'])
 
         Route::get('/my-learning', [HomeController::class, 'studentPage'])
             ->name('learning');
+
+        Route::post('/courses/{course}/enroll',[EnrollmentController::class,'store'])
+            ->name('courses.enroll');  
+        Route::post('/lessons/{lesson}/complete', [LessonController::class, 'complete'])
+            ->name('lessons.complete');
+
+        Route::delete('/lessons/{lesson}/complete', [LessonController::class, 'uncomplete'])
+            ->name('lessons.uncomplete');      
     });
 
 // Instructor pages

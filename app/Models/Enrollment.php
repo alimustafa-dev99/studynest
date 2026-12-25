@@ -30,4 +30,10 @@ class Enrollment extends Model
     {
         return $this->belongsTo(Course::class);
     }
+
+    public function completions()
+    {
+        return $this->hasMany(LessonCompletion::class);
+    }
+    
 }
