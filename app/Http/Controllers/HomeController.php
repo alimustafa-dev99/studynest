@@ -45,10 +45,27 @@ public function index(Request $request)
         $query->where('level', $level);
     }
 
-    $courses = $query
-        ->with('instructor')
-        ->latest()
-        ->get();
+    $sort = $request->query('sort', 'newest');
+
+    if ($sort === 'price_asc') {
+        $query->orderBy('price', 'asc');
+
+    } elseif ($sort === 'price_desc') {
+        $query->orderBy('price', 'desc');
+
+    } elseif ($sort === 'title_asc') {
+        $query->orderBy('title', 'asc');
+
+    } else {
+        $sort = 'newest';
+        $query->latest();
+    }
+$courses = $query
+    ->with('instructor')
+    ->paginate(9)
+    ->withQueryString();
+
+return view('home', compact('courses'));    
 
     return view('home', compact('courses'));
 }

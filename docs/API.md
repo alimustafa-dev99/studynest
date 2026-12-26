@@ -519,3 +519,90 @@ Before release, verify the following:
 ---
 
 **Note:** This documentation describes the current route structure and intended API behavior. Request field names, response shapes, validation details and exact status codes should be verified against the implemented controllers before treating every example as an exact contract.
+
+
+
+## 3. Course Catalogue Search, Filtering, Sorting and Pagination
+
+This section documents the StudyNest web catalogue. These query parameters apply to the catalogue page, not automatically to the JSON API endpoints under `/api`.
+
+### 3.1 Catalogue query parameters
+
+The catalogue uses HTTP GET query parameters to search and refine published courses.
+
+| Parameter | Description | Example |
+|---|---|---|
+| `search` | Searches course titles and descriptions without case sensitivity. | `?search=python` |
+| `category` | Filters courses by category. | `?category=Programming` |
+| `level` | Filters by difficulty level. | `?level=Beginner` |
+| `sort` | Determines result ordering. | `?sort=price_asc` |
+| `page` | Selects a pagination page. | `?page=2` |
+
+All parameters are optional and can be combined.
+
+### 3.2 Sorting options
+
+| Value | Behavior |
+|---|---|
+| `newest` | Displays the newest courses first; default ordering. |
+| `price_asc` | Sorts by price from lowest to highest. |
+| `price_desc` | Sorts by price from highest to lowest. |
+| `title_asc` | Sorts course titles alphabetically from A to Z. |
+
+If an unsupported sorting value is provided, the controller falls back to `newest`.
+
+### 3.3 Example catalogue URLs
+
+Assuming the catalogue route is `/`:
+
+- All published courses: `/`
+- Search for Python: `/?search=python`
+- Filter by category: `/?category=Programming`
+- Filter by level: `/?level=Beginner`
+- Combine search and filters: `/?search=python&category=Programming&level=Beginner`
+- Sort by lowest price: `/?sort=price_asc`
+- Sort by highest price: `/?sort=price_desc`
+- Sort alphabetically: `/?sort=title_asc`
+- View page 2: `/?page=2`
+- Combine filters, sorting and pagination: `/?search=python&category=Programming&level=Beginner&sort=price_asc&page=2`
+
+Use category and level values that match the options displayed by the application.
+
+### 3.4 Pagination behavior
+
+- The catalogue displays 9 courses per page.
+- The result summary displays the total number of matching courses and the current result range.
+- Search, category, level and sorting parameters are preserved when navigating between pages.
+- Changing search or filters should reset pagination to page 1.
+- Invalid or out-of-range page numbers should be tested against the running application, and the observed behavior should be recorded.
+
+### 3.5 URL synchronization and user experience
+
+The catalogue synchronizes its state with the URL query string.
+
+This allows users to:
+
+- Copy and share a filtered catalogue URL.
+- Refresh the page without losing the selected filters.
+- Use browser Back and Forward to revisit previous catalogue states.
+- Search after a short debounce delay rather than sending a request for every keystroke.
+- Clear the search or reset filters to return to a broader catalogue view.
+
+The interface also provides active-filter indicators, a clear-filter action, a helpful empty state and responsive filter controls.
+
+### 3.6 Catalogue verification record
+
+The following edge cases were reported as tested during Day 5:
+
+| Test case | Status |
+|---|---|
+| Empty search | Tested |
+| Search with no matching results | Tested |
+| Last pagination page | Tested |
+| Invalid or out-of-range page | Tested |
+| Combined search, category and level filters | Tested |
+
+Record whether each test passed and document any issues found. URL sharing, refresh, and browser Back/Forward should also be verified if they have not already been tested.
+
+---
+
