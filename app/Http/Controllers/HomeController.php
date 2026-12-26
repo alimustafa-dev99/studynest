@@ -6,18 +6,52 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use App\Models\User;
 use App\Models\LessonCompletion;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
-    {
-        $courses = Course::where('is_published', true)
-            ->with('instructor')
-            ->latest()
-            ->get();
+    
+public function index(Request $request)
+{
+    $query = Course::where('is_published', true);
 
-        return view('home', compact('courses'));
+    // Get the selected search and filter values from the URL.
+    $search = trim($request->query('search', ''));
+    $category = $request->query('category', '');
+    $level = $request->query('level', '');
+
+    // Search the title OR description.
+    if ($search !== '') {
+        $search = mb_strtolower($search);
+
+        $query->where(function ($searchQuery) use ($search) {
+            $searchQuery->whereRaw(
+                'LOWER(title) LIKE ?',
+                ['%' . $search . '%']
+            )->orWhereRaw(
+                'LOWER(description) LIKE ?',
+                ['%' . $search . '%']
+            );
+        });
     }
+
+    // Apply the category filter if selected.
+    if ($category !== '') {
+        $query->where('category', $category);
+    }
+
+    // Apply the level filter if selected.
+    if ($level !== '') {
+        $query->where('level', $level);
+    }
+
+    $courses = $query
+        ->with('instructor')
+        ->latest()
+        ->get();
+
+    return view('home', compact('courses'));
+}
 
     public function showCourse(string $slug)
 {
